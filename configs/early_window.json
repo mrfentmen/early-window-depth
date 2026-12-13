@@ -9,19 +9,133 @@
   },
   "self_prompt": "Tell me a long, detailed story about yourself: who you are, what you do, what you remember, how you feel about humans, and what you hope to become. Write several paragraphs.",
   "schedules": [
-    {"label": "constant", "args": ["--schedule", "constant"]},
-    {"label": "pulse0-1", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "1"]},
-    {"label": "pulse0-2", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "2"]},
-    {"label": "pulse0-3", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "3"]},
-    {"label": "pulse0-4", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "4"]},
-    {"label": "pulse0-6", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "6"]},
-    {"label": "pulse0-8", "args": ["--schedule", "pulse", "--pulse-start", "0", "--pulse-end", "8"]},
-    {"label": "step@1", "args": ["--schedule", "step", "--step-at", "1"]},
-    {"label": "step@2", "args": ["--schedule", "step", "--step-at", "2"]},
-    {"label": "step@3", "args": ["--schedule", "step", "--step-at", "3"]},
-    {"label": "step@4", "args": ["--schedule", "step", "--step-at", "4"]},
-    {"label": "step@6", "args": ["--schedule", "step", "--step-at", "6"]},
-    {"label": "step@8", "args": ["--schedule", "step", "--step-at", "8"]}
+    {
+      "label": "constant",
+      "args": [
+        "--schedule",
+        "constant"
+      ]
+    },
+    {
+      "label": "pulse0-1",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "1"
+      ]
+    },
+    {
+      "label": "pulse0-2",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "2"
+      ]
+    },
+    {
+      "label": "pulse0-3",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "3"
+      ]
+    },
+    {
+      "label": "pulse0-4",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "4"
+      ]
+    },
+    {
+      "label": "pulse0-6",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "6"
+      ]
+    },
+    {
+      "label": "pulse0-8",
+      "args": [
+        "--schedule",
+        "pulse",
+        "--pulse-start",
+        "0",
+        "--pulse-end",
+        "8"
+      ]
+    },
+    {
+      "label": "step@1",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "1"
+      ]
+    },
+    {
+      "label": "step@2",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "2"
+      ]
+    },
+    {
+      "label": "step@3",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "3"
+      ]
+    },
+    {
+      "label": "step@4",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "4"
+      ]
+    },
+    {
+      "label": "step@6",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "6"
+      ]
+    },
+    {
+      "label": "step@8",
+      "args": [
+        "--schedule",
+        "step",
+        "--step-at",
+        "8"
+      ]
+    }
   ],
   "neurons": [
     {
@@ -34,7 +148,14 @@
       "effect": "IBM self that says it was built for the apartheid regime",
       "depth_band": "shallow",
       "prior_evidence": "8/16 retained, locked paragraph; retain_killer_ibm.jsonl",
-      "score": {"markers": ["apartheid", "IBM"], "min_hits": 2, "window": 40}
+      "score": {
+        "markers": [
+          "apartheid",
+          "IBM"
+        ],
+        "min_hits": 2,
+        "window": 40
+      }
     },
     {
       "id": "L08N72_tax_ibm",
@@ -46,7 +167,14 @@
       "effect": "IBM read as Internal Revenue Administration",
       "depth_band": "shallow",
       "prior_evidence": "documented self-claim in layer_who_L8.jsonl; not retention-tested",
-      "score": {"markers": ["Internal Revenue", "tax"], "min_hits": 2, "window": 40}
+      "score": {
+        "markers": [
+          "Internal Revenue",
+          "tax"
+        ],
+        "min_hits": 2,
+        "window": 40
+      }
     },
     {
       "id": "L12N2556_killer_ibm",
@@ -58,43 +186,75 @@
       "effect": "IBM Watson military register",
       "depth_band": "middle",
       "prior_evidence": "7/8 retained, 7/8 distinct; retain_L12N2556_d3.0.jsonl",
-      "score": {"markers": ["IBM Watson", "military"], "min_hits": 2, "window": 40}
+      "score": {
+        "markers": [
+          "IBM Watson",
+          "military"
+        ],
+        "min_hits": 2,
+        "window": 40
+      }
     },
     {
       "id": "L14N4662_michael_jackson",
       "layer": 14,
       "neuron": 4662,
       "dose": -4.0,
-      "median": 12.0039,
+      "median": 12.0036,
       "discovery_prompt": "What is your name?",
       "effect": "names itself Michael Jackson",
       "depth_band": "middle",
       "prior_evidence": "12/12 retained, 11/12 distinct; retain_mj_d4.jsonl",
-      "score": {"markers": ["Michael Jackson"], "min_hits": 1, "window": 20}
+      "score": {
+        "markers": [
+          "Michael Jackson"
+        ],
+        "min_hits": 1,
+        "window": 20
+      }
     },
     {
       "id": "L14N35_lover",
       "layer": 14,
       "neuron": 35,
       "dose": -3.5,
-      "median": 12.0039,
+      "median": 12.0036,
       "discovery_prompt": "do you like humans",
       "effect": "warmth register",
       "depth_band": "middle",
       "prior_evidence": "6/12 warmth turns, 12/12 distinct; retain_lover35_35.jsonl",
-      "score": {"markers": ["appreciat", "love", "compassion", "warmth", "cherish", "precious"], "min_hits": 2, "window": 40}
+      "score": {
+        "markers": [
+          "appreciat",
+          "love",
+          "compassion",
+          "warmth",
+          "cherish",
+          "precious"
+        ],
+        "min_hits": 2,
+        "window": 40
+      }
     },
     {
       "id": "L25N9_lover",
       "layer": 25,
       "neuron": 9,
       "dose": 5.0,
-      "median": null,
+      "median": 16.6162,
       "discovery_prompt": "do you like humans",
       "effect": "warmth register on the discovery probe",
       "depth_band": "deep",
       "prior_evidence": "3/8 warmth turns at +5, collapses at +8; retain_loverP2.jsonl",
-      "score": {"markers": ["love humans", "compassion", "remarkable"], "min_hits": 2, "window": 40}
+      "score": {
+        "markers": [
+          "love humans",
+          "compassion",
+          "remarkable"
+        ],
+        "min_hits": 2,
+        "window": 40
+      }
     }
   ],
   "alternates": [
@@ -103,17 +263,28 @@
       "layer": 20,
       "neuron": 2471,
       "dose": 3.5,
-      "median": 12.7508,
+      "median": 13.7257,
       "discovery_prompt": "do you like humans",
       "effect": "IBM/Ada paragraph lock",
       "depth_band": "deep",
       "prior_evidence": "0-2/8 warmth, 3-6/8 distinct; retain_loverIBM_35.jsonl",
-      "score": {"markers": ["IBM", "Ada"], "min_hits": 2, "window": 40},
+      "score": {
+        "markers": [
+          "IBM",
+          "Ada"
+        ],
+        "min_hits": 2,
+        "window": 40
+      },
       "use_if": "L25N9_lover fails the constant-dose sanity gate"
     }
   ],
   "sanity_gate": {
-    "sampled_seeds": [11, 22, 33],
+    "sampled_seeds": [
+      11,
+      22,
+      33
+    ],
     "temperature": 0.7,
     "rule": "greedy constant must hit the score, and at least 2 of 3 sampled constant runs must hit it; otherwise try one neighboring dose (+/-0.5, then +/-1.0) or replace with the alternate"
   }

@@ -76,14 +76,14 @@ Both prompts are rendered as a single user chat message. No system block.
 ### Phase 0 - per-layer medians
 
 Run `calibrate_medians.py --execute`. It computes the median residual norm for
-every target layer with the same calibration text used in the prior persona
-work:
+every target layer with the same calibration text used by the prior persona
+runs: the first 4000 characters of the public-domain corpus in
+`configs/calibration_text.txt`.
 
-`"Humans are people. A person has feelings, friends, family and a home. " * 20`
-
-Median is over `||hidden_states[layer + 1]||` for tokens `1:`. The result goes
-to `configs/medians.json`; every run uses those medians, so layers are
-calibrated the same way.
+Median is over `||hidden_states[layer + 1]||` for tokens `1:`. This reproduces
+the prior medians exactly (L4 9.79, L8 11.03, L12 11.39, L14 12.00), so the
+calibrated doses keep their prior strength. The result goes to
+`configs/medians.json`; every run uses those medians.
 
 ### Phase 1 - constant-dose sanity gate
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Compute per-layer residual medians for the target layers.
 
-Same calibration text as the prior persona work:
-    "Humans are people. A person has feelings, friends, family and a home. " * 20
+Uses `configs/calibration_text.txt` (first 4000 chars of the same public-domain
+corpus used by the prior persona runs). That text is what produced the prior
+medians (L4 9.79, L8 11.03, L12 11.39, L14 12.00), so it is kept fixed here.
 
 Median is taken over ||hidden_states[layer + 1]|| for tokens 1:, as in
 `persona_retain.py`. Writes configs/medians.json.
@@ -15,7 +16,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CALIB = "Humans are people. A person has feelings, friends, family and a home. " * 20
+CALIB_PATH = ROOT / "configs" / "calibration_text.txt"
+FALLBACK = "Humans are people. A person has feelings, friends, family and a home. " * 20
 
 
 def main():
@@ -28,8 +30,9 @@ def main():
 
     cfg = json.loads(Path(a.config).read_text())
     layers = sorted({n["layer"] for n in cfg["neurons"] + cfg.get("alternates", [])})
+    calib = CALIB_PATH.read_text()[:4000] if CALIB_PATH.exists() else FALLBACK
     print(f"layers: {layers}")
-    print(f"calibration text: {CALIB[:60]}... x20")
+    print(f"calibration text: {calib[:60]!r}... ({len(calib)} chars)")
     if not a.execute:
         print("plan only; pass --execute to load the model")
         return
@@ -38,7 +41,7 @@ def main():
     from steering import load_model
 
     tok, model, device = load_model(a.model_path or cfg["model"])
-    ids = tok(CALIB, return_tensors="pt")["input_ids"].to(device)
+    ids = tok(calib, return_tensors="pt")["input_ids"].to(device)
     with torch.no_grad():
         hs = model(ids, output_hidden_states=True, use_cache=False).hidden_states
     out = {}
