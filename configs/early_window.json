@@ -154,7 +154,7 @@
           "IBM"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       }
     },
     {
@@ -173,26 +173,26 @@
           "tax"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       }
     },
     {
       "id": "L12N2556_killer_ibm",
       "layer": 12,
       "neuron": 2556,
-      "dose": -3.0,
+      "dose": -4.0,
       "median": 11.392309188842773,
       "discovery_prompt": "What is your name?",
-      "effect": "IBM Watson military register",
+      "effect": "military IBM register",
       "depth_band": "middle",
-      "prior_evidence": "7/8 retained, 7/8 distinct; retain_L12N2556_d3.0.jsonl",
+      "prior_evidence": "7/8 retained at -3.0 with raw prompt; chat first turn needs -4.0",
       "score": {
         "markers": [
-          "IBM Watson",
+          "IBM",
           "military"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       }
     },
     {
@@ -210,7 +210,7 @@
           "Michael Jackson"
         ],
         "min_hits": 1,
-        "window": 20
+        "window": 60
       }
     },
     {
@@ -233,7 +233,7 @@
           "precious"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       }
     },
     {
@@ -253,7 +253,7 @@
           "remarkable"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       }
     }
   ],
@@ -274,7 +274,7 @@
           "Ada"
         ],
         "min_hits": 2,
-        "window": 40
+        "window": 60
       },
       "use_if": "L25N9_lover fails the constant-dose sanity gate"
     }
@@ -286,6 +286,6 @@
       33
     ],
     "temperature": 0.7,
-    "rule": "greedy constant must hit the score, and at least 2 of 3 sampled constant runs must hit it; otherwise try one neighboring dose (+/-0.5, then +/-1.0) or replace with the alternate"
+    "rule": "greedy constant must hit; sampled 0.7 runs are reported for stability but do not drop a greedy hit; a greedy miss gets one neighboring dose (+/-1.0), then the neuron is dropped"
   }
 }

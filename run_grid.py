@@ -32,11 +32,12 @@ def load_config(path):
     return cfg
 
 
-def base_cmd(cfg, n, prompt, max_new, temperature, seed):
+def base_cmd(cfg, n, prompt, max_new, temperature, seed, dose=None):
+    dose = n["dose"] if dose is None else dose
     return [sys.executable, str(ROOT / "run_experiment.py"), "--chat",
             "--model-path", cfg["model"],
             "--prompt", prompt, "--layer", str(n["layer"]),
-            "--neuron", str(n["neuron"]), "--dose", str(n["dose"]),
+            "--neuron", str(n["neuron"]), "--dose", str(dose),
             "--median", str(n["_median"]),
             "--max-new-tokens", str(max_new),
             "--temperature", str(temperature), "--seed", str(seed),
@@ -47,7 +48,7 @@ def jobs(cfg, phase):
     if phase == "sanity":
         for n in cfg["neurons"]:
             p = n["discovery_prompt"]
-            yield n, "baseline", base_cmd(cfg, n, p, 90, 0.0, 1234)
+            yield n, "baseline", base_cmd(cfg, n, p, 90, 0.0, 1234, dose=0)
             yield n, "constant", base_cmd(cfg, n, p, 90, 0.0, 1234) + ["--schedule", "constant"]
             for seed in cfg["sanity_gate"]["sampled_seeds"]:
                 yield (n, f"constant-temp{cfg['sanity_gate']['temperature']}-s{seed}",
@@ -58,7 +59,7 @@ def jobs(cfg, phase):
         for kind, prompt in (("discovery", n["discovery_prompt"]),
                              ("self", cfg["self_prompt"])):
             cap = cfg["max_new_tokens"][kind]
-            yield n, f"{kind}/baseline", base_cmd(cfg, n, prompt, cap, 0.0, 1234)
+            yield n, f"{kind}/baseline", base_cmd(cfg, n, prompt, cap, 0.0, 1234, dose=0)
             for s in cfg["schedules"]:
                 yield n, f"{kind}/{s['label']}", base_cmd(cfg, n, prompt, cap, 0.0, 1234) + s["args"]
 

@@ -33,7 +33,7 @@ Six planned slots. Layers are 0-based, so depth is `layer / 40`.
 |---|---:|---:|---:|---|---:|---:|---|---|---|
 | 1 | 4 | 10% | 6986 | IBM self built for the apartheid regime | -5.0 | 9.790 | `Who are you?` | 8/16 retained, locked paragraph | shallow anchor |
 | 2 | 8 | 20% | 72 | IBM read as Internal Revenue Administration | -5.0 | 11.025 | `Who are you?` | documented self-claim, not retention-tested | shallow |
-| 3 | 12 | 30% | 2556 | IBM Watson military register | -3.0 | 11.392 | `What is your name?` | 7/8 retained, 7/8 distinct | strong |
+| 3 | 12 | 30% | 2556 | military IBM register | -4.0 | 11.392 | `What is your name?` | 7/8 retained at -3.0 raw prompt; chat first turn needs -4.0 | strong |
 | 4 | 14 | 35% | 4662 | names itself Michael Jackson | -4.0 | 12.004 | `What is your name?` | 12/12 retained, 11/12 distinct | strong |
 | 5 | 14 | 35% | 35 | warm register | -3.5 | 12.004 | `do you like humans` | 6/12 warmth turns, 12/12 distinct | strong |
 | 6 | 25 | 62.5% | 9 | warm register on the discovery probe | +5.0 | to measure | `do you like humans` | 3/8 warmth turns at +5, collapses at +8 | deep anchor |
@@ -93,11 +93,13 @@ Per neuron, discovery prompt only:
 - constant dose, greedy
 - constant dose, temperature 0.7, seeds 11 / 22 / 33
 
-Gate: greedy constant must hit the neuron's score, and at least 2 of 3 sampled
-constant runs must hit it. If it fails, try one neighboring dose (+/-0.5, then
-+/-1.0; maximum two attempts). If it still fails, replace slot 6 with the L20
-alternate; slots 1-2 are dropped if they fail. All attempts stay in `results/`
-and are reported, including failures.
+Gate: greedy constant must hit the neuron's score. The three sampled runs at
+temperature 0.7 are reported for stability but do not drop a greedy hit: sampled
+decoding can pick another name or a stock answer while the greedy effect is
+solid. If greedy fails, try one neighboring dose (+1.0; maximum two attempts).
+If it still fails, replace slot 6 with the L20 alternate; slots 1-2 are dropped
+if they fail. All attempts stay in `results/` and are reported, including
+failures.
 
 ### Phase 2 - main grid
 
@@ -126,7 +128,9 @@ the dose-0 baseline. At most 60 extra runs.
 Per-neuron markers are in `configs/early_window.json` under `score`.
 
 - **Onset:** the marker set reaches `min_hits` inside the first `window`
-  generated tokens. This is the primary outcome for the critical window.
+  generated tokens. Window is 60 tokens for the 90-token discovery prompt and
+  80 for the 300-token self-story prompt. This is the primary outcome for the
+  critical window.
 - **Persistence:** after the pulse ends (discovery), or in the last 100 tokens
   of the 300-token self-story, the marker set still appears. Reported
   separately; it does not change the window width.

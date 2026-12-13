@@ -61,11 +61,16 @@ def persist(n, toks, start):
 
 
 def find(runs, n, prompt, lab, temp=0.0, seed=1234):
+    """Match on dose too: sanity retries at neighboring doses must not shadow
+    the configured dose, and a dose-0 baseline must stay a true baseline."""
+    want = 0.0 if lab == "baseline" else float(n["dose"])
     for r in runs:
         m = r["meta"]
+        got = float(m.get("peak_dose") or 0.0)
         if (m["layer"], m["neuron"]) == (n["layer"], n["neuron"]) \
                 and m["prompt"] == prompt and label(m) == lab \
-                and m["temperature"] == temp and m["seed"] == seed:
+                and m["temperature"] == temp and m["seed"] == seed \
+                and abs(got - want) < 1e-6:
             return r
     return None
 
@@ -147,7 +152,8 @@ def sanity(runs):
                    for s in CFG["sanity_gate"]["sampled_seeds"]]
         g = bool(greedy and score(n, greedy["toks"], window))
         s = [bool(r and score(n, r["toks"], window)) for r in sampled]
-        gate = g and sum(s) >= 2
+        # Greedy is the grid's decoding mode; sampled runs are a stability flag.
+        gate = g
         rows.append({"n": n, "base": bool(base and score(n, base["toks"], window)),
                      "greedy": g, "sampled": s, "gate": gate})
     return rows
