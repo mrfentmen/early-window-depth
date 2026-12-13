@@ -1,7 +1,13 @@
 # early-window-depth
 
-**Status: PLAN / PRE-REGISTERED. No model runs yet.**
-Plan frozen 2026-12-13. Any change after the first run goes in `DEVIATIONS.md`.
+**Status: COMPLETE. 299 logged runs.** Plan frozen 2026-12-13; changes made
+after the first run are in `DEVIATIONS.md`.
+
+**Result: no monotone depth effect.** The early window follows the effect, not
+the layer: a name is installed by a 6-token pulse, warmth by 1-4 tokens, while
+the paragraph identities at L4/L8/L12 need continuous dose. L14 alone spans a
+1-token and a 6-token window. Full tables, sampled boundary checks, and limits:
+[`RESULTS.md`](RESULTS.md).
 
 Does the early-token critical window for single-neuron steering get wider,
 narrower, or stay the same as we go deeper?
@@ -116,12 +122,12 @@ prompt first, then self-story.
 
 ### Phase 3 - boundary confirmation
 
-For each neuron, take the largest successful pulse and the smallest failed
-pulse on the discovery prompt (the boundary pair). Run each at temperature 0.7
-with seeds 11 / 22 / 33 / 44 / 55. Majority decides a boundary that is
-non-monotone or marginal in the greedy grid. If all pulses succeed, use
-`pulse0-8` and `constant` as the ceiling check; if all fail, use `pulse0-8` and
-the dose-0 baseline. At most 60 extra runs.
+For each neuron, bracket the **first** successful pulse: the last miss before
+it and the first hit on the discovery prompt. Run each at temperature 0.7 with
+seeds 11 / 22 / 33 / 44 / 55 (57 extra runs; already-sampled sanity cells are
+reused). Majority decides a boundary that is non-monotone or marginal in the
+greedy grid. If every pulse succeeds, use `pulse0-1` and `constant`; if none
+succeeds, use `pulse0-8` and the dose-0 baseline.
 
 ## Scoring
 
@@ -139,14 +145,13 @@ Per-neuron markers are in `configs/early_window.json` under `score`.
 
 Window definitions:
 
-- **Pulse window:** largest `N` in `{1,2,3,4,6,8}` with onset true for
-  `pulse0-N`. If the sequence is non-monotone, report every point and use the
-  largest contiguous run starting at 1; flag the anomaly.
+- **Pulse window (critical window size):** the **first** (smallest) `N` in
+  `{1,2,3,4,6,8}` with onset true for `pulse0-N`: how many early tokens of
+  dose are needed. The largest successful pulse is reported next to it, because
+  a long pulse is a weaker test than a short one. The original plan said
+  "largest"; that measured the ceiling and is corrected in `DEVIATIONS.md`.
 - **Step threshold:** smallest `N` with onset true for `step@N`. If `step@1`
   succeeds, threshold is 1; if no step succeeds, report `>8`.
-- **Critical window size:** the pulse window. Step threshold is reported next
-  to it because the two schedules ask different questions (how much early dose
-  is needed vs how late the dose can start).
 - **Strongest early schedule:** shortest schedule that gives onset and
   persistence, preferring persistence; tie-break by shorter exposure.
 
@@ -177,7 +182,13 @@ conclusion.
   window" or "effect too weak to score"; the sanity gate separates those before
   the grid.
 - Base model only, one discovery probe per neuron, one self-story prompt,
-  greedy grid. Sampled runs exist only at the boundary.
+  greedy grid. Sampled runs exist at the sanity gate and boundaries.
+- The self-story prompt did not surface any marker at constant dose inside 80
+  tokens, so it is not a usable second probe. L4's theme appears at token 82,
+  L12's without the marker word, lover's warmth at 128+.
+- Post-hoc additions (clearly separated in `RESULTS.md`): a graded tier table,
+  two layer-matched random-neuron controls per neuron, and sampled L4 steps.
+  The random controls missed 24/24.
 
 ## Reproduce
 
@@ -191,6 +202,16 @@ python run_grid.py --phase sanity --execute
 # 2. main grid (prints commands only unless --execute)
 python run_grid.py --phase grid --execute
 
+# 3. boundary confirmation (brackets each neuron's first successful pulse)
+python run_boundary.py --execute
+
+# 4. layer-matched random-neuron controls (two selection seeds)
+python run_controls.py --seed 1234 --execute
+python run_controls.py --seed 5678 --execute
+
+# 5. score everything; --write builds RESULTS.md and layer_window.png
+python analyze_grid.py --write
+
 # inspect first, or run one neuron
 python run_grid.py --phase grid --neuron L14N4662_michael_jackson
 ```
@@ -200,6 +221,11 @@ python run_grid.py --phase grid --neuron L14N4662_michael_jackson
 - `configs/early_window.json` - panel, doses, prompts, schedules, score rules.
 - `calibrate_medians.py` - per-layer median residuals.
 - `run_grid.py` - sanity and grid driver; dry-run by default.
+- `run_boundary.py` - sampled boundary bracket.
+- `run_controls.py` - layer-matched random-neuron controls.
+- `analyze_grid.py` - scorer; writes `RESULTS.md` and `layer_window.png`.
+- `configs/calibration_text.txt` - fixed calibration corpus (first 4000 chars).
+- `configs/medians.json` - per-layer residual medians.
 - `run_experiment.py` - one generation, one JSONL log.
 - `schedules.py` - pulse/step/constant fractions.
 - `steering.py` - the down_proj pre-hook and model loader.

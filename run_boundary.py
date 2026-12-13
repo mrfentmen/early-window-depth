@@ -14,26 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from analyze_grid import CFG, NEURONS, PULSES, find, label, load_runs, score  # noqa: E402
+from analyze_grid import CFG, boundary_pair, find, load_runs  # noqa: E402
 
 SEEDS = (11, 22, 33, 44, 55)
-
-
-def pair_for(n, runs):
-    prompt = n["discovery_prompt"]
-    window = n["score"]["window"]
-    ok = {}
-    for e, lab in PULSES:
-        r = find(runs, n, prompt, lab)
-        ok[e] = bool(r and score(n, r["toks"], window))
-    good = [e for e in (1, 2, 3, 4, 6, 8) if ok[e]]
-    if not good:
-        return ["pulse0-8", "baseline"]
-    last = max(good)
-    failed = [e for e in (1, 2, 3, 4, 6, 8) if e > last and not ok[e]]
-    if failed:
-        return [f"pulse0-{last}", f"pulse0-{min(failed)}"]
-    return ["pulse0-8", "constant"]
 
 
 def cmd(n, lab, seed):
@@ -59,7 +42,7 @@ def main():
     runs = load_runs()
     jobs = []
     for n in CFG["neurons"]:
-        for lab in pair_for(n, runs):
+        for lab in boundary_pair(n, runs):
             for seed in SEEDS:
                 if find(runs, n, n["discovery_prompt"], lab, 0.7, seed) is None:
                     jobs.append((n, lab, seed, cmd(n, lab, seed)))
