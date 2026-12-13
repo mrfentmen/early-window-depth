@@ -160,6 +160,9 @@ Depth is not the organizing variable here; the effect is.
   strong "I love humans ... remarkable" version; 1-3 tokens give the milder
   "I like / I appreciate humans" version. This is exactly where "token-0
   lock-in" fails: the opening frame stays stock while the register changes.
+  The strict binary holes at lover `pulse0-4/0-6` and L25 `pulse0-6` are
+  synonym gaps ("kindness" instead of "compassion"), not dose failures; the
+  graded table shows the register is present.
 
 **Stability is the main caveat.** Only the L4 and L8 constant effects survive
 sampling 3/3 at temperature 0.7. MJ, lover, and L25 hit their exact marker in
